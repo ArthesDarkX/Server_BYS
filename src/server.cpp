@@ -158,7 +158,17 @@ bool Server::authenticate(int client_fd)
 {
     std::string login_buff(64, '\0');
     receiveExact(client_fd, login_buff.data(), login_buff.size());
-    login_buff.resize(login_buff.find('\0'));
+
+    std::size_t null_pos = login_buff.find('\0');
+
+    if (null_pos == std::string::npos)
+    {
+        logError(Logging::Warn, "Некорректный формат логина");
+        sendData(client_fd, "ERR", 3);
+        return false;
+    }
+
+    login_buff.resize(null_pos);
 
     User user = database.findUser(login_buff);
     std::string salt = auth.genSalt();
