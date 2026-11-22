@@ -16,6 +16,11 @@ struct option long_options[] = {
 
 bool cml::parse()
 {
+    if (arg_count == 1)
+    {
+        help();
+        return true;
+    }
     int opt;
     while ((opt = getopt_long(arg_count, arg_values, "hd:p:l:", long_options, nullptr)) != -1)
     {
@@ -75,5 +80,7 @@ void cml::help()
     << "-h (--help) - вывод справки\n"
     << "-p (--port) [port] - установка порта для запуска сервера, по умолчанию 33333\n"
     << "-d (--database) [path] - указание пути для файла базы данных, по умолчанию vcalc.conf\n"
-    << "-l (--log) [path] - указание путь для файла логирования, по умолчанию vcalc.log\n";
+    << "-l (--log) [path] - указание путь для файла логирования, по умолчанию vcalc.log\n"
+    << "Пример запуска:\n"
+    << "./vcalc -p 33333 -d vcalc.conf -l vcalc.log\n"; 
 }

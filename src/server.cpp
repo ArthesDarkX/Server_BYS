@@ -48,6 +48,8 @@ void Server::start()
             throw std::runtime_error(std::string("Ошибка при присоединении порта: ") + std::strerror(errno));
         }
 
+        std::cout << "Сервер запущен на порту: " << std::to_string(port) << '\n';
+
         logger.write(Logging::Info, "Сервер запущен на порту " + std::to_string(port));
 
         if ((listen(server_fd, 1)) == -1)
