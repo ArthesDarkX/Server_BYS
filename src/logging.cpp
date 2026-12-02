@@ -2,10 +2,12 @@
 
 #include <stdexcept>
 
-Logging::Logging(const std::string& path) : PATH(path)
-{
-    init();
-}
+/**
+    @file logging.cpp
+    @brief Файл реализации для модуля логирования.
+    @date 26.11.2026
+    @author Борискин Я. С.
+*/
 
 void Logging::init()
 {

@@ -9,8 +9,12 @@
 #include "db.h"
 #include "server.h"
 
-Server::Server(const int port, DB& database, Authenticator& auth, Logging& logger)
-: port(port), database(database), auth(auth), logger(logger) {};
+/**
+ * @file server.cpp
+ * @brief Файл реализации для модуля сервера.
+ * @date 26.11.2026
+ * @author Борискин Я. С.
+*/
 
 Socket::Socket()
 {
@@ -20,16 +24,16 @@ Socket::Socket()
         throw std::runtime_error(std::string("Ошибка при создании сокета: ") + std::strerror(errno));
     }
 }
+
 Socket::~Socket()
 {
     close(fd);
 }
+
 int Socket::get() const
 {
     return fd;
 }
-
-Socket::Socket(const int socket_fd) : fd(socket_fd) {};
 
 void Server::start()
 {

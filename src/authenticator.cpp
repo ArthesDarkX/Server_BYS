@@ -7,6 +7,13 @@
 
 #include "authenticator.h"
 
+/**
+ * @file authenticator.cpp
+ * @brief Файл реализации для модуля аутентификации.
+ * @date 26.11.2026
+ * @author Борискин Я. С.
+*/
+
 std::string Authenticator::genSalt()
 {
     CryptoPP::byte salt[8];

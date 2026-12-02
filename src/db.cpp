@@ -2,7 +2,12 @@
 
 #include "db.h"
 
-DB::DB(const std::string& path) : PATH(path) {};
+/**
+ * @file db.cpp
+ * @brief Файл реализации для модуля база данных.
+ * @date 26.11.2026
+ * @author Борискин Я. С.
+*/
 
 void DB::load()
 {
@@ -44,7 +49,7 @@ void DB::load()
     }
 }
 
-User DB::findUser(const std::string& login)
+User DB::findUser(const std::string& login) const
 {
     User user;
     auto it = users.find(login);

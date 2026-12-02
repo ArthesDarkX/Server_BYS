@@ -4,8 +4,21 @@
 
 #include "cml.h"
 
-cml::cml(int argc, char** argv) : arg_count(argc), arg_values(argv) {};
+/**
+ * @file cml.cpp
+ * @brief Файл реализации для модуля разбор параметров командной строки.
+ * @date 26.11.2026
+ * @author Борискин Я. С.
+*/
 
+/**
+ * @brief Структура содержащая параметры командной строки
+ * @details В данной структуре описаны параметры командной строки:
+ * - help, краткое значение h — не обязательный параметр, отвечает за вывод справки
+ * - database, краткое значение d — обязательный параметр, отвечает за установку пути к файлу базы данных
+ * - port, краткое значение p — обязательный параметр, отвечает за установку сетевого порта
+ * - log, краткое значение l — обязательный параметр, отвечает за установку пути к файлу логирования
+*/
 struct option long_options[] = {
     {"help", no_argument, nullptr, 'h'},
     {"database", required_argument, nullptr, 'd'},
@@ -19,7 +32,7 @@ bool cml::parse()
     if (arg_count == 1)
     {
         help();
-        return true;
+        return false;
     }
     int opt;
     while ((opt = getopt_long(arg_count, arg_values, "hd:p:l:", long_options, nullptr)) != -1)
@@ -46,7 +59,7 @@ bool cml::parse()
                     }
                     catch (const std::out_of_range&)
                     {
-                        throw std::out_of_range("Порт больше допустимого значения. Порт: " + std::string(optarg));
+                        throw std::out_of_range("Порт вне допустимого значения. Порт: " + std::string(optarg));
                     }
                     if (pos != std::strlen(optarg))
                     {
