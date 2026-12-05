@@ -106,16 +106,44 @@ void Server::start()
 void Server::receiveExact(int client_fd, void* data, ssize_t bytes)
 {
     ssize_t recv_bytes = 0;
-    ssize_t recv_byte = recv(client_fd, (char*)data + recv_bytes, bytes - recv_bytes, 0);
+    while (recv_bytes < bytes)
+    {
+        ssize_t recv_byte = recv(client_fd, (char*)data + recv_bytes, bytes - recv_bytes, 0);
+        if (recv_byte == -1)
+        {
+            throw std::runtime_error(std::string("Произошла ошибка при получении данных: ") + std::strerror(errno));
+        }
+        if (recv_byte == 0)
+        {
+            throw std::runtime_error("Были обработаны не все данные, клиент закрыл соединение!");
+        }
+        recv_bytes += recv_byte;
+    }
+}
+
+std::string Server::receiveLogin(int client_fd)
+{
+    std::string login(64, '\0');
+    
+    ssize_t recv_byte = recv(client_fd, login.data(), login.size(), 0);
+    
     if (recv_byte == -1)
     {
         throw std::runtime_error(std::string("Произошла ошибка при получении данных: ") + std::strerror(errno));
     }
     if (recv_byte == 0)
     {
-        throw std::runtime_error("Были обработаны не все данные, клиент закрыл соединение!");
+        throw std::runtime_error("Клиент закрыл соединение, не прислав логин");
     }
-    recv_bytes += recv_byte;
+
+    login.resize(recv_byte);
+
+    std::size_t null_pos = login.find('\0');
+    if (null_pos != std::string::npos)
+    {
+        login.resize(null_pos);
+    }
+    return login;
 }
 
 std::vector<std::uint16_t> Server::receiveVector(int client_fd)
@@ -160,21 +188,9 @@ void Server::sendData(int client_fd, const void* data, ssize_t to_send_bytes)
 
 bool Server::authenticate(int client_fd)
 {
-    std::string login_buff(64, '\0');
-    receiveExact(client_fd, login_buff.data(), login_buff.size());
+    std::string login = receiveLogin(client_fd);
 
-    std::size_t null_pos = login_buff.find('\0');
-
-    if (null_pos == std::string::npos)
-    {
-        logError(Logging::Warn, "Некорректный формат логина");
-        sendData(client_fd, "ERR", 3);
-        return false;
-    }
-
-    login_buff.resize(null_pos);
-
-    User user = database.findUser(login_buff);
+    User user = database.findUser(login);
     std::string salt = auth.genSalt();
 
     if (user.LOGIN.empty())

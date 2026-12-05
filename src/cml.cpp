@@ -29,11 +29,6 @@ struct option long_options[] = {
 
 bool cml::parse()
 {
-    if (arg_count == 1)
-    {
-        help();
-        return false;
-    }
     int opt;
     while ((opt = getopt_long(arg_count, arg_values, "hd:p:l:", long_options, nullptr)) != -1)
     {
