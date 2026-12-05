@@ -455,6 +455,37 @@ SUITE(TEST_CML)
     
         CHECK_THROW(args.parse(), std::invalid_argument);
     }
+
+
+    TEST(shortHelp)
+    {
+        char arg0[] = "vcalc";
+        char arg1[] = "-h";
+    
+        char* argv[] = {arg0, arg1};
+    
+        optind = 0;
+        opterr = 0;
+
+        cml args(2, argv);
+    
+        CHECK(!args.parse());
+    }
+    
+    TEST(longHelp)
+    {
+        char arg0[] = "vcalc";
+        char arg1[] = "--help";
+    
+        char* argv[] = {arg0, arg1};
+    
+        optind = 0;
+        opterr = 0;
+
+        cml args(2, argv);
+    
+        CHECK(!args.parse());
+    }
 }
 
 SUITE(TEST_LOGGING)
