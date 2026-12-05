@@ -38,7 +38,7 @@ std::optional<std::string> read_file(const std::string& path)
 
 SUITE(TEST_Calculator)
 {
-    TEST(NormalMultiplication)
+    TEST(NormalMultiplication) //Тест №1.1
     {
         Calculator calculator;
     
@@ -47,7 +47,7 @@ SUITE(TEST_Calculator)
         CHECK_EQUAL(120, calculator.calcVector(numbers));
     }
 
-    TEST(MultiplicationByOneElement)
+    TEST(MultiplicationByOneElement) //Тест №1.2
     {
         Calculator calculator;
     
@@ -56,7 +56,7 @@ SUITE(TEST_Calculator)
         CHECK_EQUAL(10, calculator.calcVector(numbers));
     }
     
-    TEST(MultiplicationByZero)
+    TEST(MultiplicationByZero) //Тест №1.3
     {
         Calculator calculator;
     
@@ -65,7 +65,7 @@ SUITE(TEST_Calculator)
         CHECK_EQUAL(0, calculator.calcVector(numbers));
     }
     
-    TEST(MultiplicationOverflow)
+    TEST(MultiplicationOverflow) //Тест №1.4
     {
         Calculator calculator;
     
@@ -74,7 +74,7 @@ SUITE(TEST_Calculator)
         CHECK_EQUAL(65535, calculator.calcVector(numbers));
     }
     
-    TEST(MuliplicationMaximumValue)
+    TEST(MuliplicationMaximumValue) //Тест №1.5
     {
         Calculator calculator;
     
@@ -83,7 +83,7 @@ SUITE(TEST_Calculator)
         CHECK_EQUAL(65535, calculator.calcVector(numbers));
     }
     
-    TEST(MultiplicationByEmptyVector)
+    TEST(MultiplicationByEmptyVector) //Тест №1.6
     {
         Calculator calculator;
     
@@ -92,7 +92,7 @@ SUITE(TEST_Calculator)
         CHECK_EQUAL(0, calculator.calcVector(numbers));
     }
     
-    TEST(MultiplicationByOne)
+    TEST(MultiplicationByOne) //Тест №1.7
     {
         Calculator calculator;
     
@@ -104,7 +104,7 @@ SUITE(TEST_Calculator)
 
 SUITE(TEST_Authenticator)
 {
-    TEST(SaltLength)
+    TEST(SaltLength) //Тест №2.1
     {
         Authenticator auth;
     
@@ -113,7 +113,7 @@ SUITE(TEST_Authenticator)
         CHECK_EQUAL(16, salt.size());
     }
     
-    TEST(SaltIsHexString)
+    TEST(SaltIsHexString) //Тест №2.2
     {
         Authenticator auth;
     
@@ -133,7 +133,7 @@ SUITE(TEST_Authenticator)
         CHECK(valid);
     }
     
-    TEST(SaltGeneration)
+    TEST(SaltGeneration) //Тест №2.3
     {
         Authenticator auth;
     
@@ -143,7 +143,7 @@ SUITE(TEST_Authenticator)
         CHECK(salt1 != salt2);
     }
     
-    TEST(HashLength)
+    TEST(HashLength) //Тест №2.4
     {
         Authenticator auth;
     
@@ -152,7 +152,7 @@ SUITE(TEST_Authenticator)
         CHECK_EQUAL(64, hash.size());
     }
     
-    TEST(VerifyHash)
+    TEST(VerifyHash) //Тест №2.5
     {
         Authenticator auth;
     
@@ -162,7 +162,7 @@ SUITE(TEST_Authenticator)
         CHECK_EQUAL(hash1, hash2);
     }
     
-    TEST(DifferentPasswords)
+    TEST(DifferentPasswords) //Тест №2.6
     {
         Authenticator auth;
     
@@ -172,7 +172,7 @@ SUITE(TEST_Authenticator)
         CHECK(hash1 != hash2);
     }
     
-    TEST(CorrectPassword)
+    TEST(CorrectPassword) //Тест №2.7
     {
         Authenticator auth;
     
@@ -184,7 +184,7 @@ SUITE(TEST_Authenticator)
         CHECK(auth.checkHash(salt, password, hash));
     }
     
-    TEST(IncorrectPassword)
+    TEST(IncorrectPassword) //Тест №2.8
     {
         Authenticator auth;
     
@@ -194,7 +194,7 @@ SUITE(TEST_Authenticator)
         CHECK(!auth.checkHash(salt, "wrong_password", hash));
     }
     
-    TEST(IncorrectHashLength)
+    TEST(IncorrectHashLength) //Тест №2.9
     {
         Authenticator auth;
     
@@ -205,7 +205,7 @@ SUITE(TEST_Authenticator)
 SUITE(TEST_DB)
 {
 
-    TEST(LoadUsers)
+    TEST(LoadUsers) //Тест №3.1
     {
         const std::string path = "tests/test.conf"; 
     
@@ -219,7 +219,7 @@ SUITE(TEST_DB)
     
     }
     
-    TEST(FindMissingUser)
+    TEST(FindMissingUser) //Тест №3.2
     {
         const std::string path = "tests/test.conf"; 
     
@@ -233,7 +233,7 @@ SUITE(TEST_DB)
     
     }
     
-    TEST(EmptyFile)
+    TEST(EmptyFile) //Тест №3.3
     {
         const std::string path = "tests/empty.conf";
     
@@ -247,7 +247,7 @@ SUITE(TEST_DB)
     
     }
     
-    TEST(MissingFile)
+    TEST(MissingFile) //Тест №3.4
     {
         const std::string path = "";
     
@@ -256,7 +256,7 @@ SUITE(TEST_DB)
         CHECK_THROW(database.load(), std::runtime_error);
     }
 
-    TEST(MissingSeparator)
+    TEST(MissingSeparator) //Тест №3.5
     {
         const std::string path = "tests/missing_separator.conf";
 
@@ -265,7 +265,7 @@ SUITE(TEST_DB)
         CHECK_THROW(database.load(), std::invalid_argument);
     }
     
-    TEST(EmptyLogin)
+    TEST(EmptyLogin) //Тест №3.6
     {
         const std::string path = "tests/empty_login.conf";
     
@@ -274,7 +274,7 @@ SUITE(TEST_DB)
         CHECK_THROW(database.load(), std::invalid_argument);
     }
     
-    TEST(EmptyPassword)
+    TEST(EmptyPassword) //Тест №3.7
     {
         const std::string path = "tests/empty_password.conf";
     
@@ -283,7 +283,7 @@ SUITE(TEST_DB)
         CHECK_THROW(database.load(), std::invalid_argument);
     }
     
-    TEST(DuplicateUser)
+    TEST(DuplicateUser) //Тест №3.8
     {
         const std::string path = "tests/duplicate_user.conf";
     
@@ -296,7 +296,7 @@ SUITE(TEST_DB)
 SUITE(TEST_CML)
 {
 
-    TEST (DefaultArguments)
+    TEST (DefaultArguments) //Тест №4.1
     {
         char arg0[] = "vcalc";
         char* argv[] = {arg0, nullptr};
@@ -309,7 +309,7 @@ SUITE(TEST_CML)
         CHECK(args.parse());
     }
     
-    TEST(SetPort)
+    TEST(SetPort) //Тест №4.2
     {
         char arg0[] = "vcalc";
         char arg1[] = "-p";
@@ -326,7 +326,7 @@ SUITE(TEST_CML)
         CHECK_EQUAL(12345, args.getPort());
     }
     
-    TEST(SetDatabasePath)
+    TEST(SetDatabasePath) //Тест №4.3
     {
         char arg0[] = "vcalc";
         char arg1[] = "-d";
@@ -343,7 +343,7 @@ SUITE(TEST_CML)
         CHECK_EQUAL(std::string("tests/test.conf"), args.getDbPath());
     }
     
-    TEST(SetLogPath)
+    TEST(SetLogPath) //Тест №4.4
     {
         char arg0[] = "vcalc";
         char arg1[] = "-l";
@@ -360,7 +360,7 @@ SUITE(TEST_CML)
         CHECK_EQUAL(std::string("tests/test.log"), args.getLogPath());
     }
     
-    TEST(PortZero)
+    TEST(PortZero) //Тест №4.5
     {
         char arg0[] = "vcalc";
         char arg1[] = "-p";
@@ -377,7 +377,7 @@ SUITE(TEST_CML)
         CHECK_EQUAL(0, args.getPort());
     }
     
-    TEST(NegativePort)
+    TEST(NegativePort) //Тест №4.6
     {
         char arg0[] = "vcalc";
         char arg1[] = "-p";
@@ -393,7 +393,7 @@ SUITE(TEST_CML)
         CHECK_THROW(args.parse(), std::invalid_argument);
     }
     
-    TEST(PortTooLarge)
+    TEST(PortTooLarge) //Тест №4.7
     {
         char arg0[] = "vcalc";
         char arg1[] = "-p";
@@ -409,7 +409,7 @@ SUITE(TEST_CML)
         CHECK_THROW(args.parse(), std::invalid_argument);
     }
     
-    TEST(NonNumericPort)
+    TEST(NonNumericPort) //Тест №4.8
     {
         char arg0[] = "vcalc";
         char arg1[] = "-p";
@@ -425,7 +425,7 @@ SUITE(TEST_CML)
         CHECK_THROW(args.parse(), std::invalid_argument);
     }
     
-    TEST(PortWithCharacters)
+    TEST(PortWithCharacters) //Тест №4.9
     {
         char arg0[] = "vcalc";
         char arg1[] = "-p";
@@ -441,7 +441,7 @@ SUITE(TEST_CML)
         CHECK_THROW(args.parse(), std::invalid_argument);
     }
     
-    TEST(UnknownOption)
+    TEST(UnknownOption) //Тест №4.10
     {
         char arg0[] = "vcalc";
         char arg1[] = "--unknown";
@@ -457,7 +457,7 @@ SUITE(TEST_CML)
     }
 
 
-    TEST(shortHelp)
+    TEST(shortHelp) //Тест №4.11
     {
         char arg0[] = "vcalc";
         char arg1[] = "-h";
@@ -472,7 +472,7 @@ SUITE(TEST_CML)
         CHECK(!args.parse());
     }
     
-    TEST(longHelp)
+    TEST(longHelp) //Тест №4.12
     {
         char arg0[] = "vcalc";
         char arg1[] = "--help";
@@ -491,7 +491,7 @@ SUITE(TEST_CML)
 SUITE(TEST_LOGGING)
 {
 
-    TEST(Initialization)
+    TEST(Initialization) //Тест №5.1
     {
         std::string path = "tests/test.log";
     
@@ -511,7 +511,7 @@ SUITE(TEST_LOGGING)
         }
     }
     
-    TEST(DebugMessage)
+    TEST(DebugMessage) //Тест №5.2
     {
         std::string path = "tests/test.log";
     
@@ -531,7 +531,7 @@ SUITE(TEST_LOGGING)
         }
     }
     
-    TEST(InfoMessage)
+    TEST(InfoMessage) //Тест №5.3
     {
         std::string path = "tests/test.log";
     
@@ -551,7 +551,7 @@ SUITE(TEST_LOGGING)
         }
     }
     
-    TEST(WarningMessage)
+    TEST(WarningMessage)  //Тест №5.4
     {
         std::string path = "tests/test.log";
     
@@ -571,7 +571,7 @@ SUITE(TEST_LOGGING)
         }
     }
     
-    TEST(ErrorMessage)
+    TEST(ErrorMessage) //Тест №5.5
     {
         std::string path = "tests/test.log";
     
@@ -591,7 +591,7 @@ SUITE(TEST_LOGGING)
         }
     }
     
-    TEST(FatalMessage)
+    TEST(FatalMessage) //Тест №5.6
     {
         std::string path = "tests/test.log";
     
