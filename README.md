@@ -4,7 +4,7 @@
 
 ## Стек
 
-- Язык: C++14
+- Язык: C++17
 - Сборка: Makefile
 - Сеть: POSIX sockets (`sys/socket.h`, `unistd.h`), Linux
 - Работа с аргументами: `getopt_long` (`getopt.h`)
@@ -24,7 +24,12 @@ cd Server_BYS
 make
 ```
 
-## Запуск
+## Запуск с параметрами по умолчанию
+```bash
+./vcalc
+```
+
+## Запуск с параметрами
 ```bash
 ./vcalc -p 33333 -d ./data/vcalc.conf -l ./logs/vcalc.log
 ```
