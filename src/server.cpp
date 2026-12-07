@@ -191,14 +191,14 @@ bool Server::authenticate(int client_fd)
     std::string login = receiveLogin(client_fd);
 
     User user = database.findUser(login);
-    std::string salt = auth.genSalt();
-
+    
     if (user.LOGIN.empty())
     {
         logError(Logging::Warn, "Пользователь не найден в базе данных");
         sendData(client_fd, "ERR", 3);
         return false;
     }
+    std::string salt = auth.genSalt();
     sendData(client_fd, salt.data(), salt.size());
     
     char hash_buff[64];
