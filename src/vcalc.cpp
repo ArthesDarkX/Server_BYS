@@ -36,7 +36,15 @@ int main(int argc, char* argv[])
         Logging logger(args.getLogPath());
 
         DB database(args.getDbPath());
-        database.load();
+        try
+        {
+            database.load();
+        }
+        catch (const std::exception& ex)
+        {
+            logger.write(Logging::Fatal, ex.what());
+            throw;
+        }
 
         Authenticator auth;
 
