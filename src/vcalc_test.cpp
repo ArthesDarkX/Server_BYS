@@ -190,15 +190,18 @@ SUITE(TEST_Authenticator)
     
         std::string salt = "1234567890ABCDEF";
         std::string hash = auth.genHash(salt, "password");
-    
+        
         CHECK(!auth.checkHash(salt, "wrong_password", hash));
     }
     
-    TEST(IncorrectHashLength) //Тест №2.9
+    TEST(CheckHash) //Тест №2.9
     {
         Authenticator auth;
+        
+        std::string salt = "1234567890ABCDEF";
+        std::string result = "F63B15EA6AB06E3D0FEFC87C7A919419E6EFE00DF6793AEF373C2538E9A24180";
     
-        CHECK(!auth.checkHash("salt", "password", "123"));
+        CHECK_EQUAL(result, auth.genHash(salt, "hash"));
     }
 }
 
